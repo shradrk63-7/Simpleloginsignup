@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account Created</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="auth-wrapper">
+    <div class="card">
+        <div class="success-header">
+            <div class="success-icon">✅</div>
+            <h1 class="success-title">Account Created!</h1>
+        </div>
+        <div class="success-content">
+            <p class="success-message">Your account has been successfully created.</p>
+            <p class="success-details">Please login to continue.</p>
+        </div>
+        <button id="goToLoginBtn" class="btn primary">Go to Login</button>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const goToLoginBtn = document.getElementById('goToLoginBtn');
+    goToLoginBtn.addEventListener('click', function () {
+        window.location.href = '/';
+    });
+});
+</script>
+
+</body>
+</html>

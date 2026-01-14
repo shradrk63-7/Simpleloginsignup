@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="auth-wrapper">
+    <div class="card">
+        <div class="welcome-header">
+            <div class="welcome-icon">🎉</div>
+            <h1 class="welcome-title">Welcome Back!</h1>
+        </div>
+        <div class="welcome-content">
+            <p id="welcomeMsg" class="welcome-message"></p>
+            <p id="dashboardText" class="welcome-details"></p>
+        </div>
+        <button id="logoutBtn" class="btn primary">Logout</button>
+    </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Check for user data in URL params (from Google OAuth)
+    const urlParams = new URLSearchParams(window.location.search);
+    const userParam = urlParams.get('user');
+    if (userParam) {
+        const user = JSON.parse(decodeURIComponent(userParam));
+        localStorage.setItem('loggedInUser', JSON.stringify(user));
+        // Clean up URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    if (!user) {
+        window.location.href = '/';
+        return;
+    }
+
+    const welcomeMsg = document.getElementById('welcomeMsg');
+    const dashboardText = document.getElementById('dashboardText');
+    welcomeMsg.textContent = `Hello, ${user.name || 'User'}!`;
+    dashboardText.textContent = `You are logged in as ${user.email || ''}`;
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', function () {
+        localStorage.removeItem('loggedInUser');
+        window.location.href = '/';
+    });
+});
+</script>
+
+</body>
+</html>
